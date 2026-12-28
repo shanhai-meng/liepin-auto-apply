@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "猎聘自动投递助手",
+  "version": "1.14.0",
+  "description": "在猎聘网搜索页自动投递简历，支持关键词过滤、薪资过滤、自定义打招呼语，模拟真人操作",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.liepin.com/*",
+    "https://c.liepin.com/*",
+    "https://raw.githubusercontent.com/*",
+    "https://fastly.jsdelivr.net/*",
+    "https://cdn.jsdelivr.net/*",
+    "https://api.github.com/*"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "猎聘自动投递助手"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.liepin.com/*",
+        "https://c.liepin.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
