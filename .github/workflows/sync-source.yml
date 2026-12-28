@@ -1,0 +1,41 @@
+name: Sync source and deployment package
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack deployment package
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 180 'https://aka.doubaocdn.com/s/mK50VFUtDU' -o /tmp/pkg.zip
+          rm -rf /tmp/pkg && mkdir -p /tmp/pkg
+          unzip -q /tmp/pkg.zip -d /tmp/pkg
+          shopt -s dotglob
+          for f in /tmp/pkg/*; do
+            name=$(basename "$f")
+            [ "$name" = ".github" ] && continue
+            rm -rf "./$name"
+            cp -R "$f" "./$name"
+          done
+          ls -la
+          ls -la extension
+      - name: Commit synced files
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- . ':!.github'
+          if git diff --cached --quiet; then echo 'Already up to date'; exit 0; fi
+          git commit -m 'chore: sync extension source and deployment package'
+          git push

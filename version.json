@@ -1,0 +1,7 @@
+{
+  "version": "1.14.0",
+  "updatedAt": "2026-12-28",
+  "repoUrl": "https://github.com/shanhai-meng/liepin-auto-apply",
+  "updateCommand": "bash <(curl -fsSL 'https://aka.doubaocdn.com/s/qJqo4GX2wJ' || curl -fsSL 'https://raw.githubusercontent.com/shanhai-meng/liepin-auto-apply/main/bootstrap.sh' || curl -fsSL 'https://cdn.jsdelivr.net/gh/shanhai-meng/liepin-auto-apply@main/bootstrap.sh')",
+  "notes": "独立部署包与独立 GitHub 更新源；保留像素悬浮窗、检测更新、旧版列表页投递与页面防呆"
+}
