@@ -1499,7 +1499,7 @@ function pxAttachCopy(btn, getText) {
 }
 
 // ===================== 版本检测与 GitHub 更新 =====================
-const CURRENT_VERSION = '1.13.0';
+const CURRENT_VERSION = '1.14.0';
 const UPDATE_REPO = 'shanhai-meng/liepin-auto-apply';
 const UPDATE_BRANCH = 'main';
 const UPDATE_SOURCES = [
